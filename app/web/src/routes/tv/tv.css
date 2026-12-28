@@ -1,0 +1,36 @@
+/* TV sizes are in px for a 1920×1080 stage (DESIGN-SYSTEM.md section 3). The stage is scaled to fit the screen. */
+.tv-viewport { position: fixed; inset: 0; overflow: hidden; background: var(--board); }
+.tv-stage { width: 1920px; height: 1080px; transform-origin: top left; padding: var(--sp-9); font-size: 36px; }
+.tv-label { font-size: 36px; color: var(--muted); margin: 0; }
+.tv-message { font-size: 64px; font-weight: 700; text-align: center; margin-top: 360px; }
+
+/* lobby */
+.tv-lobby { display: grid; grid-template-columns: 40% 1fr; gap: var(--sp-9); height: 100%; }
+.tv-join { display: grid; align-content: start; justify-items: start; gap: var(--sp-4); }
+.tv-join .qr { border-radius: var(--r-card); }
+.tv-code { font-size: 96px; font-weight: 800; letter-spacing: .12em; line-height: 1; margin: 0; }
+.tv-url { font-size: 28px; margin: 0; }
+.tv-players h2 { font-size: 48px; margin-bottom: var(--sp-5); }
+.tv-chips { gap: var(--sp-4); }
+.tv-chips .chip { font-size: 40px; padding: var(--sp-3) var(--sp-6); }
+
+/* intro */
+.tv-center { height: 100%; display: grid; place-content: center; text-align: center; gap: var(--sp-6); }
+.tv-round { font-size: 96px; font-weight: 800; color: var(--red); }
+
+/* question */
+.tv-question { height: 100%; display: grid; grid-template-rows: auto 1fr auto auto; gap: var(--sp-4); }
+.tv-q-top { display: flex; justify-content: space-between; align-items: center; }
+.tv-q-top .tv-label { font-size: 64px; color: var(--chalk); font-weight: 700; }
+.tv-hanzi { font-size: 300px; line-height: 1; text-align: center; align-self: center; }
+.tv-answered { font-size: 36px; color: var(--muted); text-align: center; margin: 0; min-height: 1.5em; }
+.tv-tiles { gap: var(--sp-5); }
+.tv-tiles .tile { min-height: 150px; font-size: 56px; }
+.tv-tiles .tile .mark { font-size: 40px; top: var(--sp-3); left: var(--sp-4); }
+.tv-tiles .tile .count { font-size: 32px; }
+
+/* leaderboard and podium */
+.tv-board { max-width: 1200px; margin: 0 auto; display: grid; gap: var(--sp-7); }
+.tv-board h1 { font-size: 64px; text-align: center; }
+.tv-board .board-row { font-size: 48px; padding: var(--sp-4) var(--sp-6); }
+.tv-podium-title { color: var(--gold); font-size: 96px !important; }

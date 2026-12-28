@@ -1,0 +1,16 @@
+:root {           
+    --board: #0F1424; --surface: #182039; --raised: #222B48; --line: #2E3858;    
+  --chalk: #F4F1E8; --muted: #A3ACC2    ;
+  --red: #D9363E; --red-deep: #B8282F; --gold: #F3BD4    5;
+  --s1: #56B4E9; --s2: #E69F00; --s3: #009E73; --s4: #F0E4    42;
+  --s5: #CC79A7; --s6: #D55E00; --s7: #FFFFFF;
+
+  --font-latin: "Baloo 2", "Noto Sans", system-ui, sans-serif;
+  --font-zh: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px;
+  --sp-6: 32px; --sp-7: 48px; --sp-8: 64px; --sp-9: 96px;
+  --r-btn: 16px; --r-card: 24px; --r-pill: 999px;
+
+  --ease-out: cubic-bezier(.2,.8,.2,1);
+}
