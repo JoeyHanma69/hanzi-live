@@ -1,0 +1,10 @@
+{
+  "name": "hanzi-live",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev:server": "pnpm --filter @hanzi-live/server dev",
+    "test": "pnpm -r test"
+  }
+}

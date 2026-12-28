@@ -9,7 +9,7 @@
         "test": "vitest run --passWithNoTests"
     }, 
     "dependencies": { 
-    "@fotnsources/baloo-2": "^6.0.1", 
+    "@fontsource/baloo-2": "^6.0.1", 
     "@hanzi-live/shared": "workspace:*", 
     "qrcode": "^1.5.4", 
     "react": "^19.3.1", 
