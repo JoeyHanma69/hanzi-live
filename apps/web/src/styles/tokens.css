@@ -1,8 +1,9 @@
-:root {           
-    --board: #0F1424; --surface: #182039; --raised: #222B48; --line: #2E3858;    
-  --chalk: #F4F1E8; --muted: #A3ACC2    ;
-  --red: #D9363E; --red-deep: #B8282F; --gold: #F3BD4    5;
-  --s1: #56B4E9; --s2: #E69F00; --s3: #009E73; --s4: #F0E4    42;
+/* The tokens from DESIGN-SYSTEM.md section 10. Change them there first. */
+:root {
+  --board: #0F1424; --surface: #182039; --raised: #222B48; --line: #2E3858;
+  --chalk: #F4F1E8; --muted: #A3ACC2;
+  --red: #D9363E; --red-deep: #B8282F; --gold: #F3BD45;
+  --s1: #56B4E9; --s2: #E69F00; --s3: #009E73; --s4: #F0E442;
   --s5: #CC79A7; --s6: #D55E00; --s7: #FFFFFF;
 
   --font-latin: "Baloo 2", "Noto Sans", system-ui, sans-serif;

@@ -59,6 +59,10 @@ export class GameRoom {
     return p.id;
   }
 
+  nicknameOf(playerId) {
+    return this.#players.get(playerId)?.nickname;
+  }
+
   /** What a (re)connecting phone needs to catch up with the current screen. */
   catchUp(playerId) {
     const p = this.#players.get(playerId);
@@ -164,10 +168,12 @@ export class GameRoom {
 
   #checkAllAnswered() {
     const players = [...this.#players.values()];
-    const waiting = players.filter((p) => p.connected && !p.answer);
+    const connected = players.filter((p) => p.connected);
+    const waiting = connected.filter((p) => !p.answer);
     const answered = players.filter((p) => p.answer).length;
     this.out.screens('question:progress', { answered, total: this.#players.size });
-    if (waiting.length === 0) this.#reveal();
+    // If every phone dropped at once (Wi-Fi blip, a reload) don't skip the question: wait for them or the timer.
+    if (connected.length > 0 && waiting.length === 0) this.#reveal();
   }
 
   #reveal() {

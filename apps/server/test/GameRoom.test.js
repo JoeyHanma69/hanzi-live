@@ -261,6 +261,25 @@ describe('answering', () => {
     expect(ctx.room.phase).toBe('reveal');
   });
 
+  it('does not skip the question when every phone drops at once', () => {
+    const ctx = setup();
+    const joined = ctx.room.join(DRAGON);
+    startAndOpen(ctx);
+    ctx.room.disconnect(joined.playerId);
+    expect(ctx.room.phase).toBe('answering');
+
+    // The phone comes back (a reload) and can still answer, with the same question.
+    expect(ctx.room.rejoin(joined.playerToken)).toBe(joined.playerId);
+    ctx.out.clear();
+    ctx.room.catchUp(joined.playerId);
+    expect(ctx.out.sent('question:open', joined.playerId)).toHaveLength(1);
+
+    // And if nobody comes back, the timer still ends the question.
+    ctx.room.disconnect(joined.playerId);
+    ctx.clock.advance(20500);
+    expect(ctx.room.phase).toBe('reveal');
+  });
+
   it('gives full points to every right answer in accuracy mode', () => {
     const ctx = setup({ settings: { accuracyMode: true } });
     const [a] = addPlayers(ctx.room, DRAGON);

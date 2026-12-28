@@ -160,7 +160,9 @@ describe('playing', () => {
 
     // The phone reconnects before the old socket is noticed as gone.
     const back = await newClient();
-    expect((await back.ask('player:rejoin', { roomCode, playerToken: a.playerToken })).ok).toBe(true);
+    const rejoined = await back.ask('player:rejoin', { roomCode, playerToken: a.playerToken });
+    expect(Replies['player:rejoin'].safeParse(rejoined).success).toBe(true);
+    expect(rejoined).toEqual({ ok: true, nickname: '小龙' });
     expect((await back.next('question:open')).questionId).toBe(open.questionId);
     a.phone.close();
     await new Promise((r) => setTimeout(r, 200));

@@ -126,6 +126,8 @@ export const HostCreateReply = z.union([
   Fail,
 ]);
 export const PlayerJoinReply = z.union([Done.extend({ playerId: Id, playerToken: Token }), Fail]);
+// The nickname comes back so a reloaded phone can show who it is without storing the name (rule 10).
+export const PlayerRejoinReply = z.union([Done.extend({ nickname: z.string() }), Fail]);
 
 export const Replies = {
   'host:create': HostCreateReply,
@@ -136,6 +138,6 @@ export const Replies = {
   'host:end': SimpleReply,
   'host:kick': SimpleReply,
   'player:join': PlayerJoinReply,
-  'player:rejoin': SimpleReply,
+  'player:rejoin': PlayerRejoinReply,
   'player:answer': SimpleReply,
 };

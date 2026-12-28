@@ -112,7 +112,7 @@ export function registerHandlers(io, { store, decks }) {
       if (!playerId) return fail(copy.noRoom);
       attach(socket, room, 'player', playerId);
       room.catchUp(playerId);
-      return { ok: true };
+      return { ok: true, nickname: room.nicknameOf(playerId) };
     });
 
     on('player:answer', (data) => {

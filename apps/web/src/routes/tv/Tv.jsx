@@ -2,10 +2,10 @@ import { useEffect, useReducer, useState } from 'react';
 import { socket, call, listen } from '../../lib/socket.js';
 import { syncClock } from '../../lib/serverClock.js';
 import { keepScreenOn } from '../../lib/wakeLock.js';
-import { AnswerTiles } from '../../components/AnswerTiles.js';
-import { Leaderboard } from '../../components/Leaderboard.js';
-import { QrJoin } from '../../components/QrJoin.js';
-import { Timer } from '../../components/Timer.js';
+import { AnswerTiles } from '../../components/AnswerTiles.jsx';
+import { Leaderboard } from '../../components/Leaderboard.jsx';
+import { QrJoin } from '../../components/QrJoin.jsx';
+import { Timer } from '../../components/Timer.jsx';
 import './tv.css';
 
 const copy = {
@@ -21,6 +21,7 @@ const copy = {
   top: '排行榜 Leaderboard',
   podium: '冠军 Winners',
   ended: '谢谢参加！ Thanks for playing',
+  connecting: '连接中… Connecting…',
   lost: 'This TV isn’t connected to a game. Open it again from the host screen.',
 };
 
@@ -41,22 +42,25 @@ function reducer(state, { type, data }) {
   }
 }
 
-/** Scale a fixed 1920×1080 stage to fit any screen, so sizes in DESIGN-SYSTEM.md hold on every TV. */
-function useStageScale() {
-  const [scale, setScale] = useState(1);
+/** Scale a fixed 1920×1080 stage to fit any screen, centred, so sizes in DESIGN-SYSTEM.md hold on every TV. */
+function useStageFit() {
+  const [fit, setFit] = useState({ scale: 1, x: 0, y: 0 });
   useEffect(() => {
-    const fit = () => setScale(Math.min(window.innerWidth / 1920, window.innerHeight / 1080));
-    fit();
-    window.addEventListener('resize', fit);
-    return () => window.removeEventListener('resize', fit);
+    const measure = () => {
+      const scale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+      setFit({ scale, x: (window.innerWidth - 1920 * scale) / 2, y: (window.innerHeight - 1080 * scale) / 2 });
+    };
+    measure();
+    window.addEventListener('resize', measure);
+    return () => window.removeEventListener('resize', measure);
   }, []);
-  return scale;
+  return fit;
 }
 
 export default function Tv() {
   const [state, dispatch] = useReducer(reducer, initial);
   const [error, setError] = useState('');
-  const scale = useStageScale();
+  const { scale, x, y } = useStageFit();
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -82,7 +86,7 @@ export default function Tv() {
 
   return (
     <div className="tv-viewport">
-      <div className="tv-stage" style={{ transform: `scale(${scale})` }}>
+      <div className="tv-stage" style={{ transform: `translate(${x}px, ${y}px) scale(${scale})` }}>
         {error ? <p className="tv-message">{error}</p> : <Screen state={state} />}
       </div>
     </div>
@@ -90,7 +94,9 @@ export default function Tv() {
 }
 
 function Screen({ state }) {
-  const { phase, players, intro, question, reveal, top, answered, roomCode } = state;
+  const { connected, phase, players, intro, question, reveal, top, answered, roomCode } = state;
+
+  if (!connected) return <p className="tv-message">{copy.connecting}</p>;
 
   if (phase === 'lobby') {
     const joinUrl = `${window.location.origin}/join?code=${roomCode}`;
@@ -98,7 +104,7 @@ function Screen({ state }) {
       <div className="tv-lobby">
         <section className="tv-join">
           <p className="tv-label">{copy.join}</p>
-          <QrJoin url={joinUrl} size={300} />
+          <QrJoin url={joinUrl} size={280} />
           <p className="tv-label">{copy.code}</p>
           <p className="tv-code num">{roomCode.replace(/(\d{3})(\d{3})/, '$1 $2')}</p>
           <p className="muted tv-url">{copy.orGoTo} {window.location.host}/join</p>
@@ -128,7 +134,8 @@ function Screen({ state }) {
     return (
       <div className="tv-question">
         <header className="tv-q-top">
-          <p className="tv-label">{copy.ask[question.ask] ?? ''}</p>
+          {/* A deck writes the prompt out in full; the short keys in `copy.ask` are a fallback. */}
+          <p className="tv-label">{copy.ask[question.ask] ?? question.ask}</p>
           {phase === 'answering' && <Timer endsAt={question.endsAt} totalMs={total} size={120} />}
         </header>
         {/* Step 3 swaps this text for the stroke-drawn ColouredCharacter. */}

@@ -112,6 +112,11 @@ describe('replies', () => {
     }
   });
 
+  it('player:rejoin success carries the nickname', () => {
+    expect(Replies['player:rejoin'].safeParse({ ok: true, nickname: '小龙' }).success).toBe(true);
+    expect(Replies['player:rejoin'].safeParse({ ok: true }).success).toBe(false);
+  });
+
   it('player:join success carries the token', () => {
     const ok = { ok: true, playerId: 'abcd1234', playerToken: token };
     expect(Replies['player:join'].safeParse(ok).success).toBe(true);

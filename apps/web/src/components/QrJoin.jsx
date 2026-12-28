@@ -1,16 +1,22 @@
-import { useEffect, useState } from 'react'; 
-import QRCode from 'qrcode';  
+import { useEffect, useState } from 'react';
+import QRCode from 'qrcode';
 
-/** QR code that opens the join page with the room code filled in. Dark squares on chalk, so every phone can scan it. */ 
-export function Qrjoin({ url, size = 280}) { 
-    const [src, setSrc] = useState(''); 
+const copy = {
+  alt: (url) => `QR code to join: ${url}`,
+};
 
-    useEffect(() => { 
-        QRCode.toDateURL(url, { width: size, margin: 2, color: {  dark: '#0F1424', light: '#F4F1E8'} }) 
-        .then(setSrc) 
-        .catch(() => setSrc(''));
-    }, [url, size]); 
+const token = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 
-    return src ? <img src={src} width={size} height={size} alt={`QR code to join: ${url}`} className="qr" /> : null;
+/** QR code that opens the join page with the room code filled in. Dark squares on chalk, so every phone can scan it. */
+export function QrJoin({ url, size = 280 }) {
+  const [src, setSrc] = useState('');
+
+  useEffect(() => {
+    // Colours come from the design tokens, so there is no second copy of the hex values here.
+    QRCode.toDataURL(url, { width: size, margin: 2, color: { dark: token('--board'), light: token('--chalk') } })
+      .then(setSrc)
+      .catch(() => setSrc(''));
+  }, [url, size]);
+
+  return src ? <img src={src} width={size} height={size} alt={copy.alt(url)} className="qr" /> : null;
 }
-
