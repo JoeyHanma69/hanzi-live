@@ -1,8 +1,8 @@
 import { useEffect, useReducer, useState } from 'react';
 import { socket, call, listen } from '../../lib/socket.js';
 import { syncClock } from '../../lib/serverClock.js';
-import { AnswerTiles } from '../../components/AnswerTiles.jsx';
-import { Timer } from '../../components/Timer.jsx';
+import { AnswerTiles } from '../../components/AnswerTiles.js';
+import { Timer } from '../../components/Timer.js';
 import './play.css';
 
 const copy = {

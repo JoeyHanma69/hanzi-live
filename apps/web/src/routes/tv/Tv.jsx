@@ -2,10 +2,10 @@ import { useEffect, useReducer, useState } from 'react';
 import { socket, call, listen } from '../../lib/socket.js';
 import { syncClock } from '../../lib/serverClock.js';
 import { keepScreenOn } from '../../lib/wakeLock.js';
-import { AnswerTiles } from '../../components/AnswerTiles.jsx';
-import { Leaderboard } from '../../components/Leaderboard.jsx';
-import { QrJoin } from '../../components/QrJoin.jsx';
-import { Timer } from '../../components/Timer.jsx';
+import { AnswerTiles } from '../../components/AnswerTiles.js';
+import { Leaderboard } from '../../components/Leaderboard.js';
+import { QrJoin } from '../../components/QrJoin.js';
+import { Timer } from '../../components/Timer.js';
 import './tv.css';
 
 const copy = {
