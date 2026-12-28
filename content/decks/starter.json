@@ -1,0 +1,11 @@
+{
+  "title": "入门 Starter",
+  "questions": [
+    { "round": "read", "char": "好", "ask": "哪个是拼音? Which is the pinyin?", "choices": ["hǎo", "háo", "hào", "hāo"], "answer": 0 },
+    { "round": "read", "char": "你", "ask": "哪个是拼音? Which is the pinyin?", "choices": ["nì", "nǐ", "ní", "nī"], "answer": 1 },
+    { "round": "read", "char": "人", "ask": "哪个是拼音? Which is the pinyin?", "choices": ["rèn", "rěn", "rén", "yín"], "answer": 2 },
+    { "round": "read", "char": "大", "ask": "哪个是拼音? Which is the pinyin?", "choices": ["dǎ", "dā", "dá", "dà"], "answer": 3 },
+    { "round": "read", "char": "水", "ask": "哪个是拼音? Which is the pinyin?", "choices": ["shuǐ", "shuí", "shuì", "shǔ"], "answer": 0 },
+    { "round": "read", "char": "火", "ask": "哪个是拼音? Which is the pinyin?", "choices": ["huó", "huò", "huǒ", "huō"], "answer": 2 }
+  ]
+}
